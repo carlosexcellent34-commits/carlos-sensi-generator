@@ -47,14 +47,15 @@ small{color:var(--grey)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .deviceFloat{font-size:52px;animation:floatP 3s ease-in-out infinite;display:block;text-align:center}
 .featureCard{background:linear-gradient(180deg,rgba(54,230,193,.1),rgba(8,127,115,.05));border:1px solid var(--border);border-radius:20px;padding:14px;text-align:center}
-</style></head><body>
+</style><style>#authView{display:none!important;} #mainView{display:block!important;}</style>
+</head><body>
 <div class="bgGlow"></div><div class="particles"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="top"><div><div class="logo">CARLOS <span>SENSI</span></div><div class="tag">YOUR DEVICE • YOUR GAMEPLAY • YOUR PERFECT SENSI</div></div><div id="userChip" style="display:flex;gap:8px;align-items:center"></div></div>
 
 <div id="authView" class="card" style="text-align:center">
 <div class="hero"><div class="pill">✦ PREMIUM GAMING PARADISE</div><div class="deviceFloat">🎮</div><div class="heroTitle">CARLOS<br>SENSI GENERATOR</div><p>Your Device. Your Gameplay.<br><b style="color:#fff">Your Perfect Sensi.</b></p><div style="display:flex;gap:8px;justify-content:center;margin-top:10px"><span class="pill">⚡ Fast</span><span class="pill">🎯 Accurate</span><span class="pill">🛡️ Safe</span></div></div>
 <button class="btn googleBtn" onclick="doGoogle()">Continue with Google</button>
-<p id="authMsg"></p><small>Google sign-in only • Secure via Firebase</small>
+<p id="authMsg"></p><small>Continue only • Secure via Firebase</small>
 </div>
 
 <div id="homeView" class="card hidden">
