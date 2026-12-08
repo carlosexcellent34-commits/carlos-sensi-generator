@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>CARLOS SENSI GENERATOR</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Sora:wght@600;800&family=Inter:wght@400;600&family=Outfit:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071C1B;--teal:#36E6C1;--emerald:#087F73;--plat:#D9E4E2;--grey:#91A7A2;--card:rgba(16,39,37,.82);--border:rgba(54,230,193,.28)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--plat);font-family:Inter,Outfit,Arial;padding:0;padding-bottom:125px;overflow-x:hidden}
+h1,h2,h3,.brand,.stat b{font-family:Sora,Space Grotesk,sans-serif;font-weight:800;font-style:italic}
+.bgGlow{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 320px at 15% -5%,rgba(54,230,193,.22),transparent 60%),radial-gradient(500px 320px at 95% 25%,rgba(8,127,115,.3),transparent 60%),linear-gradient(180deg,#071C1B,#0A2B29)}
+.particles{position:fixed;inset:0;z-index:-1;pointer-events:none}.particles i{position:absolute;width:6px;height:6px;background:var(--teal);border-radius:50%;opacity:.5;box-shadow:0 0 10px var(--teal);animation:floatP 6s ease-in-out infinite}.particles i:nth-child(1){left:12%;top:20%}.particles i:nth-child(2){left:78%;top:12%;animation-delay:1s}.particles i:nth-child(3){left:45%;top:55%;animation-delay:.5s}.particles i:nth-child(4){left:88%;top:65%;animation-delay:1.5s}.particles i:nth-child(5){left:25%;top:80%;animation-delay:2s}
+@keyframes floatP{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.top{position:sticky;top:0;background:rgba(7,28,27,.88);backdrop-filter:blur(16px);display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--border);z-index:10}
+.logo{font-family:Sora;font-weight:900;font-style:italic;font-size:19px}.logo span{color:var(--teal);text-shadow:0 0 22px rgba(54,230,193,.7)}.tag{font-size:10px;color:var(--grey)}
+.hero{background:linear-gradient(135deg,rgba(54,230,193,.18),rgba(8,127,115,.08));border:1px solid var(--border);border-radius:26px;padding:26px 20px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.heroTitle{font-size:32px;line-height:1.05;margin:10px 0;background:linear-gradient(90deg,#fff,#36E6C1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--grey);font-size:13px}
+.card{background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:24px;padding:18px;margin:14px auto;max-width:580px;box-shadow:0 14px 36px rgba(0,0,0,.35);animation:fadeIn .45s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+input,select,textarea{width:100%;padding:14px 16px;margin:8px 0;border-radius:999px;border:1px solid rgba(217,228,226,.18);background:#0C2321;color:#fff;font-size:15px;outline:none}
+select,textarea{border-radius:18px} input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(54,230,193,.18)}
+.btn{position:relative;overflow:hidden;width:100%;padding:16px;border:none;border-radius:999px;background:linear-gradient(90deg,#36E6C1,#087F73,#36E6C1);background-size:200% 100%;color:#031312;font-weight:900;font-size:16px;cursor:pointer;margin-top:10px;box-shadow:0 10px 28px rgba(54,230,193,.38);transition:transform .15s;animation:btnGlow 2.8s ease-in-out infinite;font-family:Sora;font-style:italic}
+@keyframes btnGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.btn:active{transform:scale(.97)} .btn2{background:rgba(19,47,45,.9);color:var(--plat);border:1px solid var(--border);box-shadow:none;animation:none}
+.btn-small{width:auto;padding:9px 14px;font-size:13px;margin:4px;border-radius:999px}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s linear;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.s-card{background:linear-gradient(180deg,#14322F,#0E2422);border:1px solid var(--border);border-radius:20px;padding:16px;text-align:center}.s-card b{font-size:26px;color:var(--teal);display:block}
+.hidden{display:none!important}
+#loader{position:fixed;inset:0;background:rgba(4,18,17,.95);display:none;place-items:center;text-align:center;z-index:99}.bar{width:80%;height:12px;background:#132F2D;border-radius:999px;overflow:hidden;margin:14px auto}.fill{height:100%;width:0%;background:linear-gradient(90deg,#36E6C1,#087F73);transition:width .3s}
+.badge{background:var(--teal);color:#031312;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800}
+small{color:var(--grey)}
+.bottomNav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:rgba(16,39,37,.95);backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:999px;display:flex;justify-content:space-around;padding:8px 6px;z-index:50;box-shadow:0 14px 36px rgba(0,0,0,.55)}
+.navBtn{background:none;border:none;color:var(--grey);font-size:11px;cursor:pointer;padding:7px 12px;border-radius:999px;text-align:center;font-family:Sora;font-weight:700}
+.navBtn span{font-size:21px;display:block}.navBtn.active{color:var(--teal);background:rgba(54,230,193,.16);box-shadow:0 0 16px rgba(54,230,193,.3)}
+.avatar{width:44px;height:44px;border-radius:999px;object-fit:cover;border:2px solid var(--teal)}
+.dot{width:10px;height:10px;border-radius:999px;display:inline-block}.online{background:#36E6C1;box-shadow:0 0 10px #36E6C1}.offline{background:#666}
+.stat{background:linear-gradient(180deg,#14322F,#0E2422);border:1px solid var(--border);border-radius:20px;padding:14px}.stat b{font-size:22px;color:var(--teal);display:block}
+.ann{background:#0E2422;border-left:4px solid var(--teal);padding:12px;border-radius:16px;margin:8px 0}
+.googleBtn{background:#fff;color:#111;display:flex;align-items:center;justify-content:center;gap:10px;animation:none}
+.pill{display:inline-block;background:rgba(54,230,193,.14);border:1px solid var(--border);padding:6px 12px;border-radius:999px;font-size:11px;color:var(--teal);font-weight:700}
+.scan{width:130px;height:130px;border:2px solid var(--teal);border-radius:28px;margin:10px auto;position:relative;overflow:hidden;box-shadow:0 0 24px rgba(54,230,193,.35)}
+.scan::after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--teal);box-shadow:0 0 14px var(--teal);animation:scan 1.4s linear infinite}
+@keyframes scan{from{top:0}to{top:100%}}
+.ring{width:72px;height:72px;border-radius:999px;border:4px solid #132F2D;border-top-color:var(--teal);margin:12px auto;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.deviceFloat{font-size:52px;animation:floatP 3s ease-in-out infinite;display:block;text-align:center}
+.featureCard{background:linear-gradient(180deg,rgba(54,230,193,.1),rgba(8,127,115,.05));border:1px solid var(--border);border-radius:20px;padding:14px;text-align:center}
+</style></head><body>
+<div class="bgGlow"></div><div class="particles"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="top"><div><div class="logo">CARLOS <span>SENSI</span></div><div class="tag">YOUR DEVICE • YOUR GAMEPLAY • YOUR PERFECT SENSI</div></div><div id="userChip" style="display:flex;gap:8px;align-items:center"></div></div>
+
+<div id="authView" class="card" style="text-align:center">
+<div class="hero"><div class="pill">✦ PREMIUM GAMING PARADISE</div><div class="deviceFloat">🎮</div><div class="heroTitle">CARLOS<br>SENSI GENERATOR</div><p>Your Device. Your Gameplay.<br><b style="color:#fff">Your Perfect Sensi.</b></p><div style="display:flex;gap:8px;justify-content:center;margin-top:10px"><span class="pill">⚡ Fast</span><span class="pill">🎯 Accurate</span><span class="pill">🛡️ Safe</span></div></div>
+<button class="btn googleBtn" onclick="doGoogle()">Continue with Google</button>
+<p id="authMsg"></p><small>Google sign-in only • Secure via Firebase</small>
+</div>
+
+<div id="homeView" class="card hidden">
+<div class="hero"><div class="pill">WELCOME BACK, CHAMPION</div><div class="deviceFloat">📱✨</div><div class="heroTitle">READY TO<br>DOMINATE?</div><p>Welcome <b id="homeName" style="color:#fff"></b> — Generate a sensi built for your exact phone.</p><button class="btn" onclick="show('genView')">⚡ GENERATE MY SENSI →</button></div>
+<div class="grid" style="margin-top:12px"><div class="featureCard"><b>🎯</b><br><b>Perfect Aim</b><br><small>Built for your device</small></div><div class="featureCard"><b>⚡</b><br><b>Fast & Stable</b><br><small>Optimized for low-end phones</small></div><div class="featureCard"><b>🛡️</b><br><b>100% Safe</b><br><small>Manual settings only</small></div><div class="featureCard"><b>📊</b><br><b>Real Data</b><br><small>Firebase backed</small></div></div>
+<div style="background:#0E2422;padding:14px;border-radius:20px;margin-top:12px"><b>🔔 Announcements</b> <span id="unreadBadge" class="badge hidden">NEW</span><div id="homeAnns"></div></div>
+<button class="btn btn2" onclick="show('dashView')">View My Dashboard</button>
+</div>
+
+<div id="genView" class="card hidden">
+<h2>🎯 Generate Your Sensi</h2><small>Real Free Fire values — Max 200</small>
+<label>Phone Brand</label><select id="brand" onchange="updateModels()"><option>Tecno</option><option>Infinix</option><option>Samsung</option><option>Xiaomi</option><option>Redmi</option><option>iPhone</option><option>Oppo</option><option>Vivo</option><option>Realme</option><option>Itel</option><option>Other</option></select>
+<label>Phone Model</label><select id="model"></select>
+<input id="customModel" placeholder="👉 Type your exact phone name here if not listed e.g Tecno Pova 7">
+<label>RAM</label><select id="ram"><option value="3">3GB</option><option value="4">4GB</option><option value="6" selected>6GB</option><option value="8">8GB</option><option value="12">12GB</option></select>
+<label>Refresh Rate</label><select id="hz"><option value="60">60Hz</option><option value="90">90Hz</option><option value="120" selected>120Hz</option><option value="144">144Hz</option></select>
+<label>Touch Sampling</label><input id="touch" type="number" placeholder="e.g 180">
+<label>Playstyle</label><select id="style"><option value="rush">Rush — Aggressive</option><option value="balanced" selected>Balanced</option><option value="sniper">Sniper</option></select>
+<label>Level</label><select id="level"><option value="low">Low — Stable</option><option value="medium" selected>Medium</option><option value="high">High — Fast</option></select>
+<button class="btn" onclick="generateSensi()">⚡ GENERATE MY SENSI</button>
+</div>
+
+<div id="resultView" class="card hidden"><h2>✅ Your Sensi Is Ready</h2><p id="resultMeta"></p><div class="grid" id="resultGrid"></div><div class="card" style="margin:10px 0;background:#0E2422"><p><b>DPI:</b> <span id="rDpi"></span> | <b>Fire:</b> <span id="rFire"></span></p><p><b>Graphics:</b> <span id="rGraphics"></span> | <b>FPS:</b> <span id="rFps"></span></p><p><b>Tips:</b> <span id="rTips"></span></p><p><b>Source:</b> <span id="rSource"></span></p></div>
+<button class="btn" onclick="copyAll()">COPY ALL SETTINGS</button><button class="btn btn2" onclick="saveSensi()">SAVE MY SENSITIVITY</button><button class="btn btn2" onclick="downloadConfig()">DOWNLOAD CONFIGURATION</button><button class="btn btn2" onclick="shareSensi()">SHARE MY SENSITIVITY</button><button class="btn btn2" onclick="generateAgain()">GENERATE AGAIN</button></div>
+
+<div id="dashView" class="card hidden"><h2>👤 My Dashboard</h2><div id="dashInfo"></div><button class="btn btn2" onclick="doLogout()">LOGOUT</button><h3>Saved Configurations</h3><div id="savedList"></div><h3>Recent History</h3><div id="historyList"></div></div>
+
+<div id="newsView" class="card hidden"><h2>💡 Tips & Guides</h2><p>Use Smooth graphics for stable FPS. Practice drag in Training Ground 10 mins before ranked.</p><div class="stat">Pro Tip: Lower DPI if aim shakes. Increase if drag is slow.</div><h3>FAQ</h3><p><b>Will this give headshot?</b><br>No. It gives recommended settings to apply manually.</p><p><b>Is it safe?</b><br>Yes, you apply settings manually. We don't touch game files.</p></div>
+
+<div id="adminView" class="card hidden">
+<h2>🛡️ CARLOS SENSI ADMIN CONTROL CENTER</h2><p id="adminMsg"></p>
+<div id="adminContent" class="hidden">
+<div class="grid"><div class="stat">TOTAL USERS<b id="aUsers">0</b></div><div class="stat">ONLINE NOW<b id="aOnline">0</b></div><div class="stat">TOTAL GENERATIONS<b id="aGens">0</b></div><div class="stat">JOINED TODAY<b id="aTodayUsers">0</b></div><div class="stat">GENERATIONS TODAY<b id="aTodayGens">0</b></div><div class="stat">ACTIVE USERS<b id="aActive">0</b></div></div>
+<h3>📢 Announcements</h3>
+<input id="annTitle" placeholder="Announcement Title"><textarea id="annMsg" placeholder="Announcement Message"></textarea>
+<select id="annCat"><option>General Announcement</option><option>Important Update</option><option>Maintenance</option><option>New Features</option><option>Events</option></select>
+<button class="btn" onclick="publishAnn()">PUBLISH ANNOUNCEMENT</button><div id="adminAnns"></div>
+<h3>📊 Analytics</h3><div id="analyticsBox">Loading analytics...</div>
+<h3>🟢 Live Users</h3><div id="liveUsers"></div>
+<h3>👥 All Users</h3><input id="userSearch" placeholder="Search by name or email" oninput="loadAdmin()"><div id="adminUsers"></div>
+<h3>📱 Add Device Sensi</h3><input id="newBrand" placeholder="Brand"><input id="newModel" placeholder="Model e.g Tecno Spark 20"><input id="newGeneral" type="number" placeholder="General (max 200)"><input id="newRed" type="number" placeholder="Red Dot (max 200)"><button class="btn" onclick="addDevice()">ADD DEVICE</button><div id="adminDevices"></div>
+</div></div>
+
+<div class="bottomNav" id="bottomNav">
+<button class="navBtn" data-page="homeView" onclick="show('homeView')"><span>🏠</span>Home</button>
+<button class="navBtn" data-page="genView" onclick="show('genView')"><span>🎯</span>Generator</button>
+<button class="navBtn" data-page="dashView" onclick="show('dashView')"><span>👤</span>Dashboard</button>
+<button class="navBtn" data-page="newsView" onclick="show('newsView')"><span>💡</span>Tips</button>
+<button class="navBtn hidden" id="adminTab" data-page="adminView" onclick="show('adminView')"><span>🛡️</span>Admin</button>
+</div>
+
+<div id="loader"><div style="width:90%;max-width:400px"><div class="scan"></div><div class="ring"></div><h1 style="color:var(--teal)">CARLOS SENSI</h1><p id="loadText">Analyzing...</p><div class="bar"><div class="fill" id="loadFill"></div></div><p id="tipText" style="color:var(--grey)">Tip: Keep graphics on Smooth</p></div></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import {getAuth,signInWithPopup,GoogleAuthProvider,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import {getFirestore,doc,setDoc,getDoc,addDoc,collection,getDocs,query,where,orderBy,limit,deleteDoc,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import {getDatabase,ref,set,onDisconnect,onValue} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+const firebaseConfig={apiKey:"AIzaSyBKbi6_BJuCpJyFNyUN7f6uO2uyUJs32Kc",authDomain:"carlos-sensi-generator.firebaseapp.com",databaseURL:"https://carlos-sensi-generator-default-rtdb.firebaseio.com",projectId:"carlos-sensi-generator",storageBucket:"carlos-sensi-generator.firebasestorage.app",messagingSenderId:"886603288490",appId:"1:886603288490:web:c2e00df5ad8999ea2665d3",measurementId:"G-WT81M3N854"};
+const app=initializeApp(firebaseConfig); const auth=getAuth(app); const db=getFirestore(app); const rtdb=getDatabase(app);
+const provider=new GoogleAuthProvider(); const ADMIN_EMAIL="carlosexcellent34@gmail.com";
+let currentUser=null,lastResult=null,isAdmin=false;
+const MODELS={Tecno:["Spark 20","Spark 20 Pro","Camon 20","Camon 30","Pova 5","Pova 6","Pop 8"],Infinix:["Hot 30","Hot 40","Hot 40 Pro","Hot 50","Note 30","Note 40","Smart 8","GT 20 Pro"],Samsung:["A05","A14","A15","A24","A34","A54","S23","S24"],Xiaomi:["11","12","13"],Redmi:["10","12","13","Note 11","Note 12","Note 13","14c"],iPhone:["11","12","13","14","15","16"],Oppo:["A18","A38","A58","Reno 8"],Vivo:["Y21","Y27","Y36","V29"],Realme:["C55","C67","Note 50","11","12"],Itel:["A70","P40","S23","S24"],Other:["Other - Type My Model"]};
+window.show=(id)=>{if(!currentUser && id!=="authView") id="authView"; if(id==="adminView" && !isAdmin && currentUser){document.getElementById('adminMsg').textContent="Access Denied — Administrator Only.";document.getElementById('adminContent').classList.add('hidden');} document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));let el=document.getElementById(id);if(el) el.classList.remove('hidden');document.querySelectorAll('.navBtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'}); if(navigator.vibrate) navigator.vibrate(8)};
+window.updateModels=()=>{let b=document.getElementById('brand').value;let m=document.getElementById('model');m.innerHTML=MODELS[b].map(x=>`<option>${x}</option>`).join('')};
+window.doGoogle=async()=>{try{let c=await signInWithPopup(auth,provider);let u=c.user;let dRef=doc(db,"users",u.uid);let d=await getDoc(dRef);if(!d.exists()){await setDoc(dRef,{email:u.email,username:u.displayName||"Player",displayName:u.displayName,photo:u.photoURL,uid:u.uid,createdAt:serverTimestamp(),lastLogin:serverTimestamp(),lastActivity:serverTimestamp(),generations:0,status:"active"})}else{await updateDoc(dRef,{lastLogin:serverTimestamp(),lastActivity:serverTimestamp(),photo:u.photoURL,displayName:u.displayName})}}catch(e){document.getElementById('authMsg').textContent=e.message}};
+window.doLogout=async()=>{if(currentUser){let pres=ref(rtdb,'presence/'+currentUser.uid);await set(pres,{email:currentUser.email,online:false,lastSeen:Date.now()});}await signOut(auth);location.reload()};
+onAuthStateChanged(auth,async(user)=>{
+ currentUser=user;
+ if(!user){show('authView');document.getElementById('bottomNav').style.display="none";return}
+ document.getElementById('bottomNav').style.display="flex";
+ document.getElementById('userChip').innerHTML=`<img class="avatar" src="${user.photoURL||''}"><div><b>${user.displayName||"Player"}</b><br><small>${user.email}</small></div>`;
+ document.getElementById('homeName').textContent=user.displayName||"Player";
+ let claimAdmin = user.email===ADMIN_EMAIL;
+ let admDoc = await getDoc(doc(db,"admin_roles",user.uid)).catch(()=>null);
+ let roleAdmin = admDoc && admDoc.exists() && admDoc.data().role==="admin" && admDoc.data().email===ADMIN_EMAIL;
+ isAdmin = claimAdmin && roleAdmin;
+ document.getElementById('adminTab').classList.toggle('hidden',!isAdmin);
+ document.getElementById('adminMsg').textContent=isAdmin?"✅ Welcome Owner - Admin Access Granted":"Access Denied — Administrator Only.";
+ if(isAdmin){document.getElementById('adminContent').classList.remove('hidden');loadAdmin();}
+ let pres=ref(rtdb,'presence/'+user.uid); set(pres,{email:user.email,name:user.displayName,photo:user.photoURL,online:true,lastSeen:Date.now()}); onDisconnect(pres).set({email:user.email,name:user.displayName,photo:user.photoURL,online:false,lastSeen:Date.now()});
+ await updateDoc(doc(db,"users",user.uid),{lastActivity:serverTimestamp(),lastLogin:serverTimestamp()}).catch(()=>{});
+ let d=await getDoc(doc(db,"users",user.uid)); let ud=d.exists()?d.data():{};
+ document.getElementById('dashInfo').innerHTML=`<img class="avatar" src="${ud.photo||user.photoURL||''}"><br><b>${ud.displayName||user.displayName}</b><br>${user.email}<br>UID: ${user.uid}<br>Joined: ${ud.createdAt?.toDate?.()||"Just now"}<br>Generations: ${ud.generations||0}`;
+ loadDashboard(); loadAnns(); show('genView');
+});
+// REAL FREE FIRE SENSI - MAX 200, NEVER OVER
+function clamp(v){ return Math.max(0, Math.min(200, Math.round(v))); }
+function calcFallback(ram,hz,style,level){
+  let base = level==="high"?182: level==="low"?158:170;
+  let ramAdj = ram>=8?4: ram<=3?-8:0;
+  let hzAdj = hz>=120?4: hz===60?-4:0;
+  let styleAdj = style==="rush"?8: style==="sniper"?-8:0;
+  let g = clamp(base+ramAdj+hzAdj+styleAdj);
+  let red = clamp(g-8);
+  let two = clamp(g-18);
+  let four = clamp(g-28);
+  let sniper = style==="sniper"?145:95;
+  let free = clamp(105);
+  return {general:g, redDot:red, twoX:two, fourX:four, sniper:sniper, freeLook:free, dpi: ram<=3?360:400, fireButton: style==="rush"?52:48, graphics: ram<=4?"Smooth":"Standard", fps: hz>=90?"High":"Standard", tips:"Apply manually in Free Fire > Settings > Sensitivity. Test in Training Ground first."};
+}
+window.generateSensi=async()=>{if(!currentUser) return show('authView');let brand=document.getElementById('brand').value;let model=document.getElementById('model').value;let custom=document.getElementById('customModel').value;let custom2=document.getElementById('customModel').value.trim();let finalModel=custom2?custom2:(model.includes('Other')?custom:`${brand} ${model}`);if(!finalModel) return alert("Type your model");let ram=parseInt(document.getElementById('ram').value),hz=parseInt(document.getElementById('hz').value);let style=document.getElementById('style').value,level=document.getElementById('level').value;let loader=document.getElementById('loader');loader.style.display="grid";let msgs=["Analyzing your device...","Checking device specifications...","Finding the best sensitivity profile...","Preparing your configuration...","Your sensitivity is ready!"];for(let i=0;i<msgs.length;i++){document.getElementById('loadText').textContent=msgs[i];document.getElementById('loadFill').style.width=((i+1)*20)+"%";await new Promise(r=>setTimeout(r,600))}let result=null,source="Estimated - Based on your device specs (Real Free Fire range 0-200)";try{let q=query(collection(db,"devices"),where("model","==",finalModel),limit(1));let snap=await getDocs(q);if(!snap.empty){let d=snap.docs[0].data();result={general:clamp(d.general),redDot:clamp(d.redDot),twoX:clamp(d.twoX),fourX:clamp(d.fourX),sniper:clamp(d.sniper),freeLook:clamp(d.freeLook),dpi:d.dpi||400,fireButton:d.fireButton||48,graphics:d.graphics||"Standard",fps:d.fps||"High",tips:d.tips||"Apply manually"};source="From Firebase Device Database - Verified";}else result=calcFallback(ram,hz,style,level);}catch(e){result=calcFallback(ram,hz,style,level);}lastResult={...result,brand,model:finalModel,ram,hz,style,level,createdAt:new Date().toISOString(),uid:currentUser.uid,email:currentUser.email};loader.style.display="none";try{await addDoc(collection(db,"generated_sensitivities"),{...lastResult,timestamp:serverTimestamp()});let uref=doc(db,"users",currentUser.uid);let ud=await getDoc(uref);let cur=ud.exists()?(ud.data().generations||0):0;await updateDoc(uref,{generations:cur+1,lastActivity:serverTimestamp()});}catch(e){}document.getElementById('resultMeta').textContent=`Phone: ${finalModel} | Style: ${style} | Date: ${new Date().toLocaleString()}`;document.getElementById('resultGrid').innerHTML=[["General",result.general],["Red Dot",result.redDot],["2X Scope",result.twoX],["4X Scope",result.fourX],["Sniper",result.sniper],["Free Look",result.freeLook]].map(([k,v])=>`<div class="s-card">${k}<b>${v}</b><button class="btn btn-small btn2" onclick="copyOne('${k}',${v})">Copy</button></div>`).join('');document.getElementById('rDpi').textContent=result.dpi;document.getElementById('rFire').textContent=result.fireButton+"%";document.getElementById('rGraphics').textContent=result.graphics;document.getElementById('rFps').textContent=result.fps;document.getElementById('rTips').textContent=result.tips;document.getElementById('rSource').textContent=source;show('resultView');};
+window.copyOne=(k,v)=>{navigator.clipboard.writeText(`${k}: ${v}`);alert(k+" Copied")};
+window.copyAll=()=>{if(!lastResult) return;navigator.clipboard.writeText(`CARLOS SENSI - ${lastResult.model}\nGeneral:${lastResult.general}\nRed Dot:${lastResult.redDot}\n2X:${lastResult.twoX}\n4X:${lastResult.fourX}\nSniper:${lastResult.sniper}\nFree Look:${lastResult.freeLook}\nDPI:${lastResult.dpi}`);alert("All Copied!")};
+window.saveSensi=async()=>{if(!lastResult) return;await addDoc(collection(db,"saved_configurations"),{...lastResult,timestamp:serverTimestamp()});alert("Saved!");loadDashboard()};
+window.downloadConfig=()=>{if(!lastResult) return;let blob=new Blob([JSON.stringify(lastResult,null,2)],{type:"application/json"});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`carlos-sensi-${lastResult.model}.json`;a.click()};
+window.shareSensi=async()=>{if(!lastResult) return;let txt=`My Sensi from CARLOS SENSI GENERATOR for ${lastResult.model} - General ${lastResult.general}, Red Dot ${lastResult.redDot}`;if(navigator.share) await navigator.share({title:"My Sensi",text:txt});else{navigator.clipboard.writeText(txt);alert("Copied")}};
+window.generateAgain=()=>show('genView');
+async function loadDashboard(){if(!currentUser) return;try{let q=query(collection(db,"saved_configurations"),where("uid","==",currentUser.uid),orderBy("timestamp","desc"),limit(10));let s=await getDocs(q);document.getElementById('savedList').innerHTML=s.docs.map(d=>`<p>${d.data().model} - General ${d.data().general} <button class="btn btn-small btn2" onclick="deleteSaved('${d.id}')">Delete</button></p>`).join('')||"No saved yet";let q2=query(collection(db,"generated_sensitivities"),where("uid","==",currentUser.uid),orderBy("timestamp","desc"),limit(10));let h=await getDocs(q2);document.getElementById('historyList').innerHTML=h.docs.map(d=>`<p>${d.data().model} - ${d.data().style} - General ${d.data().general}</p>`).join('')||"No history yet";}catch(e){}}
+window.deleteSaved=async(id)=>{await deleteDoc(doc(db,"saved_configurations",id));loadDashboard()};
+async function loadAnns(){try{let s=await getDocs(query(collection(db,"announcements"),orderBy("createdAt","desc"),limit(10)));let html=s.docs.map(d=>{let a=d.data();return `<div class="ann"><b>${a.title}</b> <span class="badge">${a.category||"General"}</span><p>${a.message}</p><small>${a.createdAt?.toDate?.()||""}</small><button class="btn btn-small btn2" onclick="markRead('${d.id}')">Mark as Read</button></div>`}).join('');document.getElementById('homeAnns').innerHTML=html||"No announcements yet";if(s.docs.length) document.getElementById('unreadBadge').classList.remove('hidden');}catch(e){}}
+window.markRead=async(id)=>{if(!currentUser) return;await setDoc(doc(db,"announcement_reads",currentUser.uid+"_"+id),{uid:currentUser.uid,annId:id,readAt:serverTimestamp()});alert("Marked as read")};
+window.publishAnn=async()=>{if(!isAdmin) return alert("Admin only");await addDoc(collection(db,"announcements"),{title:annTitle.value,message:annMsg.value,category:annCat.value,createdAt:serverTimestamp(),author:ADMIN_EMAIL});alert("Published!");loadAdmin();loadAnns()};
+window.deleteAnn=async(id)=>{if(!isAdmin) return;await deleteDoc(doc(db,"announcements",id));loadAdmin()};
+async function loadAdmin(){if(!isAdmin) return;let search=(document.getElementById('userSearch')?.value||"").toLowerCase();let uSnap=await getDocs(collection(db,"users"));let users=uSnap.docs.map(d=>({id:d.id,...d.data()}));let gSnap=await getDocs(collection(db,"generated_sensitivities"));let gens=gSnap.docs.map(d=>d.data());document.getElementById('aUsers').textContent=users.length;document.getElementById('aGens').textContent=gens.length;let today=new Date();today.setHours(0,0,0,0);document.getElementById('aTodayUsers').textContent=users.filter(x=>x.createdAt?.toDate?.()>=today).length;document.getElementById('aTodayGens').textContent=gens.filter(x=>x.timestamp?.toDate?.()>=today).length;document.getElementById('aActive').textContent=users.filter(x=>x.lastActivity?.toDate?.()>=today).length;
+onValue(ref(rtdb,'presence'),snap=>{let v=snap.val()||{};let arr=Object.values(v);let online=arr.filter(x=>x.online);document.getElementById('aOnline').textContent=online.length;document.getElementById('liveUsers').innerHTML=arr.map(x=>`<p><span class="dot ${x.online?'online':'offline'}"></span> ${x.name||x.email} - ${x.online?'Online':'Offline'} - Last: ${new Date(x.lastSeen).toLocaleString()}</p>`).join('')||"No presence yet"});
+let filtered=users.filter(x=>(x.email||"").toLowerCase().includes(search)||(x.displayName||"").toLowerCase().includes(search));
+document.getElementById('adminUsers').innerHTML=filtered.map(x=>{let count=gens.filter(g=>g.uid===x.id).length;return `<div style="background:#0E2422;padding:10px;border-radius:16px;margin:6px 0"><img class="avatar" src="${x.photo||''}"> <b>${x.displayName||x.username||""}</b><br>${x.email}<br>UID: ${x.id}<br>Joined: ${x.createdAt?.toDate?.()||""} | Last: ${x.lastLogin?.toDate?.()||""}<br>Generations: ${count} | Status: ${x.status||"active"}</div>`}).join('');
+let brandCount={},modelCount={},userCount={};gens.forEach(g=>{brandCount[g.brand]=(brandCount[g.brand]||0)+1;modelCount[g.model]=(modelCount[g.model]||0)+1;userCount[g.email]=(userCount[g.email]||0)+1});
+let topBrand=Object.entries(brandCount).sort((a,b)=>b[1]-a[1])[0]||["None",0];let topModel=Object.entries(modelCount).sort((a,b)=>b[1]-a[1])[0]||["None",0];let topUser=Object.entries(userCount).sort((a,b)=>b[1]-a[1])[0]||["None",0];
+document.getElementById('analyticsBox').innerHTML=`<p>Most Popular Brand: <b>${topBrand[0]} (${topBrand[1]})</b></p><p>Most Popular Model: <b>${topModel[0]} (${topModel[1]})</b></p><p>Most Active User: <b>${topUser[0]} (${topUser[1]} gens)</b></p><p>Daily: <b>${gens.filter(x=>x.timestamp?.toDate?.()>=today).length}</b> | Weekly: <b>${gens.filter(x=>{let d=new Date();d.setDate(d.getDate()-7);return x.timestamp?.toDate?.()>=d}).length}</b> | Monthly: <b>${gens.filter(x=>{let d=new Date();d.setDate(d.getDate()-30);return x.timestamp?.toDate?.()>=d}).length}</b></p>`;
+let aSnap=await getDocs(query(collection(db,"announcements"),orderBy("createdAt","desc"),limit(20)));document.getElementById('adminAnns').innerHTML=aSnap.docs.map(d=>`<p>${d.data().title} - ${d.data().category} <button class="btn btn-small btn2" onclick="deleteAnn('${d.id}')">Delete</button></p>`).join('');
+let dSnap=await getDocs(collection(db,"devices"));document.getElementById('adminDevices').innerHTML=dSnap.docs.map(doc=>`<p>${doc.data().model} - General ${doc.data().general} <button class="btn btn-small btn2" onclick="delDevice('${doc.id}')">Delete</button></p>`).join('');}
+window.addDevice=async()=>{if(!isAdmin) return alert("Admin only");let g=parseInt(newGeneral.value),r=parseInt(newRed.value);if(g>200||r>200) return alert("Free Fire max is 200! Use 200 or less");await addDoc(collection(db,"devices"),{brand:newBrand.value,model:newModel.value,general:clamp(g),redDot:clamp(r),twoX:clamp(g-18),fourX:clamp(g-28),sniper:95,freeLook:105,dpi:400});alert("Device Added - Real Values");loadAdmin()};
+window.delDevice=async(id)=>{await deleteDoc(doc(db,"devices",id));loadAdmin()};
+document.addEventListener('click',e=>{let b=e.target.closest('.btn,.navBtn');if(!b) return; if(navigator.vibrate) navigator.vibrate(10); let r=document.createElement('span');r.className='ripple';let rect=b.getBoundingClientRect();let s=Math.max(rect.width,rect.height);r.style.width=r.style.height=s+'px';r.style.left=(e.clientX-rect.left-s/2)+'px';r.style.top=(e.clientY-rect.top-s/2)+'px';b.appendChild(r);setTimeout(()=>r.remove(),600)});
+</script></body></html>
